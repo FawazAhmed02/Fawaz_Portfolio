@@ -19,18 +19,18 @@
   P.forEach((p, i) => P.slice(i + 1).map((q, j) => [p.distanceTo(q), j + i + 1]).sort((a, b) => a[0] - b[0]).slice(0, 2)
     .forEach(([d, j]) => { if (d < 1.55) { E.push([i, j]); pos.push(p.x, p.y, p.z, P[j].x, P[j].y, P[j].z); } }));
   const lg = new T.BufferGeometry(); lg.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
-  const lineMat = new T.LineBasicMaterial({ color: 0x2a4bcf, transparent: true, opacity: .28 }); g.add(new T.LineSegments(lg, lineMat));
+  const lineMat = new T.LineBasicMaterial({ color: 0xb3202b, transparent: true, opacity: .28 }); g.add(new T.LineSegments(lg, lineMat));
 
   const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
     x.fillStyle = '#fff'; x.beginPath(); x.arc(32, 32, 28, 0, 7); x.fill(); return new T.CanvasTexture(c); })();
   const ng = new T.BufferGeometry().setFromPoints(P);
-  const nodeMat = new T.PointsMaterial({ color: 0x2a4bcf, size: .14, map: dot, alphaTest: .4, transparent: true, sizeAttenuation: true }); g.add(new T.Points(ng, nodeMat));
+  const nodeMat = new T.PointsMaterial({ color: 0xb3202b, size: .14, map: dot, alphaTest: .4, transparent: true, sizeAttenuation: true }); g.add(new T.Points(ng, nodeMat));
 
   // pulses: a few brighter points moving along random edges
   const pulses = Array.from({ length: 9 }, () => ({ e: E[Math.random() * E.length | 0], t: Math.random(), v: .25 + Math.random() * .35 }));
   const pg = new T.BufferGeometry(); const pp = new Float32Array(pulses.length * 3); pg.setAttribute('position', new T.BufferAttribute(pp, 3));
-  const pulseMat = new T.PointsMaterial({ color: 0x0f1420, size: .2, map: dot, alphaTest: .4, transparent: true }); g.add(new T.Points(pg, pulseMat));
-  const skin = () => { const d = document.documentElement.dataset.theme === 'dark'; lineMat.color.set(d ? 0x8ea8ff : 0x2a4bcf); lineMat.opacity = d ? .4 : .28; nodeMat.color.set(d ? 0x8ea8ff : 0x2a4bcf); pulseMat.color.set(d ? 0xffffff : 0x0f1420); if (calm) r.render(scene, cam); };
+  const pulseMat = new T.PointsMaterial({ color: 0x6f8f3a, size: .2, map: dot, alphaTest: .4, transparent: true }); g.add(new T.Points(pg, pulseMat));
+  const skin = () => { const d = document.documentElement.dataset.theme === 'dark'; lineMat.color.set(d ? 0xff6b73 : 0xb3202b); lineMat.opacity = d ? .4 : .28; nodeMat.color.set(d ? 0xff6b73 : 0xb3202b); pulseMat.color.set(d ? 0xc9dc9d : 0x6f8f3a); if (calm) r.render(scene, cam); };
   skin(); addEventListener('themechange', skin);
   const setPulses = dt => pulses.forEach((p, i) => {
     p.t += dt * p.v; if (p.t >= 1) { p.t = 0; p.e = E[Math.random() * E.length | 0]; }

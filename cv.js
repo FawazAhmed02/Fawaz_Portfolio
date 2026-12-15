@@ -5,7 +5,10 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- scroll-spy for the sidebar ---------- */
 const links = $$('.toc a');
 const spy = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+  if (e.isIntersecting) links.forEach(a => {
+    const on = a.hash === '#' + e.target.id; a.classList.toggle('on', on);
+    if (on && a.parentNode.scrollWidth > a.parentNode.clientWidth) a.parentNode.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+  });
 }), { rootMargin: '-35% 0px -60% 0px' });
 $$('.sec').forEach(s => spy.observe(s));
 
@@ -89,13 +92,13 @@ $('#fclear').addEventListener('click', () => filter(null));
 function setTheme(t) {
   const root = document.documentElement; root.classList.add('theming');
   root.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (e) {}
-  $('#tc').content = t === 'dark' ? '#0b0f1a' : '#ffffff';
+  $('#tc').content = t === 'dark' ? '#121214' : '#fbfaf8';
   dispatchEvent(new Event('themechange'));
   setTimeout(() => root.classList.remove('theming'), 320);
 }
 const flip = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
 $('#theme').addEventListener('click', flip);
-$('#tc').content = document.documentElement.dataset.theme === 'dark' ? '#0b0f1a' : '#ffffff';
+$('#tc').content = document.documentElement.dataset.theme === 'dark' ? '#121214' : '#fbfaf8';
 
 /* ---------- quick jump (Cmd/Ctrl+K) ---------- */
 const pal = $('#pal'), q = $('#palq'), list = $('#pall');
