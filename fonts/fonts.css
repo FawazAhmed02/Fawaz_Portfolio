@@ -1,0 +1,9 @@
+/* Bricolage Grotesque, latin subset, self-hosted (OFL) */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 500 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(Bricolage.woff2) format('woff2');
+}
